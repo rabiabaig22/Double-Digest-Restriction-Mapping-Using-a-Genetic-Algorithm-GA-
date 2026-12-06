@@ -1,0 +1,12 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Run restriction mapping GA",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/restriction_mapping_ga.py",
+            "console": "integratedTerminal"
+        }
+    ]
+}

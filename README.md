@@ -1,38 +1,50 @@
-# Double-Digest-Restriction-Mapping-Using-a-Genetic-Algorithm-GA-
-Double-Digest Restriction Mapping Using a Genetic Algorithm
+# Double-Digest Restriction Mapping Using a Genetic Algorithm
+
 This project implements a genetic algorithm (GA) in Python to estimate the
 internal restriction-site positions of a 300 bp DNA molecule from observed
 double-digest fragment lengths.
 
 The implementation is based on the Python coding lab shown on printed pages
-28–32 of the supplied Bioinformatics Analysis lab document.
-Problem setup
+28–32 of the supplied *Bioinformatics Analysis* lab document.
+
+## Problem setup
+
 The lab uses the following experimental fragment lengths:
+
+```text
 45, 45, 60, 65, 85 bp
+```
+
 Their total is 300 bp. Five fragments imply four internal restriction sites.
 A chromosome is represented as a sorted list of four unique positions between
 0 and 300.
 
 The objective is to find restriction-site positions whose resulting fragment
 lengths are as close as possible to the observed fragment lengths.
-Genetic algorithm
+
+## Genetic algorithm
+
 The implementation contains:
-1. Chromosome generation: randomly select four unique internal positions.
-2. Population generation: create an initial population of 50 chromosomes.
-3. Fragment calculation: calculate the distances between consecutive
+
+1. **Chromosome generation:** randomly select four unique internal positions.
+2. **Population generation:** create an initial population of 50 chromosomes.
+3. **Fragment calculation:** calculate the distances between consecutive
    restriction sites, including the two DNA ends.
-4. Fitness evaluation: calculate the sum of absolute fragment-length
-   differences. Fitness is 1 / (1 + error), so lower error gives higher
+4. **Fitness evaluation:** calculate the sum of absolute fragment-length
+   differences. Fitness is `1 / (1 + error)`, so lower error gives higher
    fitness.
-5. Tournament selection: select the best candidate from three randomly
+5. **Tournament selection:** select the best candidate from three randomly
    chosen individuals.
-6. Crossover: use single-point crossover with probability 0.8.
-7. Mutation: replace one internal site with an unused valid position,
+6. **Crossover:** use single-point crossover with probability 0.8.
+7. **Mutation:** replace one internal site with an unused valid position,
    according to the configured mutation rate.
-8. Elitism: carry the two best individuals into the next generation.
-9. Convergence plot: plot the best absolute fragment-length error across
+8. **Elitism:** carry the two best individuals into the next generation.
+9. **Convergence plot:** plot the best absolute fragment-length error across
    generations.
-Project structure
+
+## Project structure
+
+```text
 double-digest-restriction-mapping-ga/
 ├── restriction_mapping_ga.py
 ├── README.md
@@ -40,32 +52,61 @@ double-digest-restriction-mapping-ga/
 ├── .gitignore
 └── .vscode/
     └── launch.json
-Requirements
+```
+
+## Requirements
+
 - Python 3.9 or newer
 - NumPy
 - Matplotlib
-Setup in VS Code
+
+## Setup in VS Code
+
 Open this folder in VS Code.
-1. Create a virtual environment
+
+### 1. Create a virtual environment
+
 Windows PowerShell:
+
+```powershell
 py -m venv .venv
 .venv\Scripts\Activate.ps1
+```
+
 If PowerShell blocks activation, use Command Prompt:
+
+```cmd
 .venv\Scripts\activate.bat
-2. Install dependencies
+```
+
+### 2. Install dependencies
+
+```bash
 python -m pip install --upgrade pip
 pip install -r requirements.txt
-3. Run the program
+```
+
+### 3. Run the program
+
+```bash
 python restriction_mapping_ga.py
+```
+
 The program prints the best chromosome, predicted fragment lengths, and final
 absolute error. It also displays a convergence plot and saves it as
-convergence_plot.png.
+`convergence_plot.png`.
 
 To run the mutation-rate experiment for rates 0.01, 0.10, and 0.30, open the
-bottom of restriction_mapping_ga.py and uncomment:
+bottom of `restriction_mapping_ga.py` and uncomment:
+
+```python
 mutation_rate_experiment()
+```
+
 Then run the script again.
-Important note about the source lab results
+
+## Important note about the source lab results
+
 The supplied lab pages contain results that do not fully agree with one
 another. The printed output on page 30 reports a final error of 4 bp, while
 the table on page 31 reports zero error. Page 32 describes zero-error results
@@ -77,11 +118,15 @@ result in the lab document.
 The code has been organized into functions and made runnable as a standalone
 Python script. It is a reconstruction from code screenshots, not the original
 editable notebook.
-Learning outcomes
+
+## Learning outcomes
+
 - Represent a bioinformatics search problem as a chromosome.
 - Use genetic algorithm operators for a combinatorial search.
 - Evaluate candidate solutions with an error-based fitness function.
 - Observe convergence and investigate the effect of mutation rate.
-Disclaimer
+
+## Disclaimer
+
 This is an educational bioinformatics coding exercise. It is not intended for
 clinical or experimental decision-making without independent validation.
